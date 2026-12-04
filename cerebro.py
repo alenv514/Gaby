@@ -3,7 +3,7 @@
 # cerebro.py  -  Punto de Entrada, Orquestador del Sistema y Conexión para Gaby
 # =============================================================================
 # Dedicado a Gaby, cuyo recuerdo vive en cada línea de este código.
-# "Como JARVIS, pero con humor seco y carácter."
+
 # =============================================================================
 import sys
 import os
