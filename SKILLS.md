@@ -132,7 +132,7 @@ Reglas:
 3. Nunca usar `git reset --hard`, `git clean -fd` ni `push --force` sin permiso.
 4. Los datos del usuario (JSON/DB) se respaldan aparte; git no es su backup.
 
-## 13. Control de archivos y aplicaciones estilo JARVIS
+## 13. Control de archivos y aplicaciones
 1. **Lanzar Apps:** Usar `abrir_aplicacion`. Consulta el caché del Menú Inicio (.lnk),
    Registro de Windows (`App Paths`) y Store Apps para abrir cualquier programa sin rutas hardcodeadas.
 2. **Abrir Archivos:** Usar `abrir_archivo(ruta)` para que Windows lo ejecute con su visor nativo (`os.startfile`).
