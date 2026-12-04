@@ -4,7 +4,7 @@
 > tarea no encaja en ninguna, pide plan a Alen antes de improvisar.
 > Si el proyecto crece, cada sección puede pasar a `.agents/skills/<nombre>/SKILL.md`.
 
-## 1. Agregar una nueva herramienta (la tarea más común hacia "Jarvis")
+## 1. Agregar una nueva herramienta (la tarea más común)
 1. Plan en 3-4 líneas: qué hace, qué APIs/librerías usa, **nivel de riesgo (0-3)**.
 2. Buscar si ya existe algo parecido en `herramientas/` (reutilizar/extender).
 3. Crear el módulo en `herramientas/<nombre>.py` (o añadir a uno existente si es del
