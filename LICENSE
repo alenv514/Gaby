@@ -1,0 +1,95 @@
+LICENCIA PROPIETARIA — TODOS LOS DERECHOS RESERVADOS
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Alen Lenin Villamarin Velasco. Todos los derechos reservados. / All rights reserved.
+
+Proyecto / Software: Gaby Arquitecta
+Titular exclusivo / Sole Owner: Alen Lenin Villamarin Velasco
+
+===============================================================================
+VERSIÓN EN ESPAÑOL (TEXTO PREVALENTE)
+===============================================================================
+
+1. TITULARIDAD Y PROPIEDAD INTELECTUAL
+Este software ("Gaby Arquitecta"), incluyendo de manera enunciativa mas no
+limitativa su código fuente, código objeto, arquitectura determinista de
+múltiples capas, motores de verificación y juicio arquitectónico, herramientas
+modulares, prompts de sistema, flujos agénticos, interfaz gráfica y
+documentación técnica original (en conjunto, el "Software"), es propiedad
+intelectual exclusiva de Alen Lenin Villamarin Velasco (el "Titular") y se
+encuentra protegido por las leyes nacionales de propiedad intelectual (Código
+Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación —
+SENADI) y los tratados internacionales sobre derechos de autor (Convenio de
+Berna y acuerdos de la OMPI).
+
+2. RESTRICCIONES ESTRICTAS DE USO
+Salvo autorización previa, expresa y por escrito firmada por el Titular, queda
+terminantemente PROHIBIDO a cualquier persona natural o jurídica:
+  a) Copiar, reproducir, clonar, almacenar o redistribuir total o parcialmente
+     el Software o su documentación.
+  b) Modificar, adaptar, traducir, refactorizar o crear obras derivadas basadas
+     en el Software o en su diseño arquitectónico.
+  c) Usar el Software con fines comerciales, empresariales, de consultoría,
+     producción interna u ofrecerlo como servicio (SaaS / API).
+  d) Sublicenciar, vender, alquilar, ceder o transferir cualquier derecho sobre
+     el Software.
+  e) Utilizar el código fuente, prompts, reglas o documentación del Software
+     para entrenar, ajustar (fine-tuning), destilar o alimentar modelos de
+     Inteligencia Artificial o conjuntos de datos (datasets).
+
+La eventual disponibilidad del repositorio para visualización (por ejemplo, con
+fines de portafolio o auditoría) NO constituye cesión de derechos ni convierte
+al Software en código abierto (Open Source) o de dominio público.
+
+3. RESERVA EXPRESA DE PATENTES, MARCAS Y SECRETOS INDUSTRIALES
+Nada de lo dispuesto en este documento ni el acceso de lectura al código otorga,
+de forma expresa, implícita o por impedimento legal (estoppel), licencia o
+derecho alguno sobre invenciones, solicitudes de patente, patentes concedidas,
+modelos de utilidad, secretos empresariales, nombres comerciales o marcas del
+Titular. Todos los derechos de propiedad industrial y eventuales derechos de
+patente derivados de los métodos, sistemas y mecanismos implementados en el
+Software quedan reservados en un cien por ciento (100%) a favor de
+Alen Lenin Villamarin Velasco.
+
+4. COMPONENTES, MODELOS Y SERVICIOS DE TERCEROS
+Las bibliotecas externas (por ejemplo, las listadas en `requirements.txt`), así
+como los motores de síntesis/reconocimiento de voz, modelos de lenguaje,
+servicios en la nube (tales como Google TTS / gTTS, Whisper, DeepSeek u otros)
+y muestras de audio de terceros eventualmente consumidos por el Software, son
+propiedad exclusiva de sus respectivos autores o proveedores y se rigen por sus
+propias licencias y términos de servicio, sin que ello afecte el carácter
+propietario y reservado del código y arquitectura originales del Titular.
+
+5. AUSENCIA DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD
+EL SOFTWARE SE PROPORCIONA "TAL CUAL" ("AS IS"), SIN GARANTÍAS DE NINGÚN TIPO,
+EXPRESAS O IMPLÍCITAS. EN NINGÚN CASO EL TITULAR SERÁ RESPONSABLE POR RECLAMOS,
+DAÑOS DIRECTOS, INDIRECTOS O CONSECUENTES DERIVADOS DEL USO AUTORIZADO O NO
+AUTORIZADO DEL SOFTWARE.
+
+===============================================================================
+ENGLISH SUMMARY
+===============================================================================
+
+Copyright (c) 2026 Alen Lenin Villamarin Velasco. All rights reserved.
+
+1. EXCLUSIVE OWNERSHIP: "Gaby Arquitecta" (source code, multi-layer
+   deterministic architecture, verification and architectural judgment engines,
+   modular tools, prompts, UI, and original documentation) is the sole and
+   exclusive intellectual property of Alen Lenin Villamarin Velasco.
+
+2. ALL RIGHTS RESERVED: No permission is granted to copy, reproduce, modify,
+   merge, publish, distribute, sublicense, sell, deploy as a service, or use any
+   part of this Software or its contents for training or fine-tuning Artificial
+   Intelligence models without prior written authorization from the Owner.
+   Public or private viewing access for portfolio/review purposes grants NO
+   open-source or usage license whatsoever.
+
+3. PATENT & TRADEMARK RESERVATION: No express or implied license is granted
+   under any patent rights, patent applications, trade secrets, or trademarks of
+   Alen Lenin Villamarin Velasco. All such industrial property and patent rights
+   are strictly and exclusively reserved by the Owner.
+
+4. THIRD-PARTY LIBRARIES & SERVICES: External dependencies (`requirements.txt`),
+   third-party voice synthesis/recognition engines (such as Google TTS / gTTS,
+   Whisper), LLM APIs, and third-party audio samples belong to their respective
+   owners and remain governed by their own licenses and terms of service.

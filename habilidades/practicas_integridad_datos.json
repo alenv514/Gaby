@@ -1,0 +1,61 @@
+{
+  "version": "1.0",
+  "categoria": "integridad_datos",
+  "descripcion": "Buenas prácticas estructurales sobre esquema relacional, FKs, unicidad y ciclos de estado.",
+  "reglas": [
+    {
+      "id": "BP-REL-01",
+      "titulo": "Índices y orden topológico en claves foráneas",
+      "condicion_estructural": {
+        "tipo": "tablas_con_fk",
+        "minimo": 1
+      },
+      "recomendacion": "Garantizar índices en toda columna FK para JOINs y validar la existencia del registro padre antes de insertar hijos en orden topológico."
+    },
+    {
+      "id": "BP-REL-02",
+      "titulo": "Revisión explícita de borrado en cascada",
+      "condicion_estructural": {
+        "tipo": "fk_con_cascade",
+        "minimo": 1
+      },
+      "recomendacion": "Revisar si ON DELETE CASCADE es seguro para registros históricos/auditoría; preferir ON DELETE RESTRICT o baja lógica salvo entidades puramente efímeras."
+    },
+    {
+      "id": "BP-REL-03",
+      "titulo": "Manejo explícito de colisiones de unicidad",
+      "condicion_estructural": {
+        "tipo": "tablas_con_uk",
+        "minimo": 1
+      },
+      "recomendacion": "Capturar violaciones de restricción UNIQUE a nivel de base de datos y traducirlas a respuesta determinista 409/conflicto sin depender de chequeos previos no atómicos."
+    },
+    {
+      "id": "BP-REL-04",
+      "titulo": "Guardas de transición en máquinas de estado",
+      "condicion_estructural": {
+        "tipo": "entidades_con_estados",
+        "minimo": 1
+      },
+      "recomendacion": "Imponer transiciones de estado válidas mediante guarda condicional o CHECK en persistencia para impedir saltos o modificaciones en estados terminales."
+    },
+    {
+      "id": "BP-REL-05",
+      "titulo": "Protección contra ciclos en autorreferencias",
+      "condicion_estructural": {
+        "tipo": "autorreferencias_fk",
+        "minimo": 1
+      },
+      "recomendacion": "Prevenir bucles autorreferenciales (CHECK o validación de profundidad) y exigir identificador origen distinto al propio registro."
+    },
+    {
+      "id": "BP-REL-06",
+      "titulo": "Llave primaria explícita en todas las tablas",
+      "condicion_estructural": {
+        "tipo": "tablas_sin_pk",
+        "minimo": 1
+      },
+      "recomendacion": "Declarar una PRIMARY KEY explícita en cada tabla para habilitar replicación, bloqueo fila a fila e integridad referencial."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "version": "1.0",
+  "categoria": "api_seguridad",
+  "descripcion": "Buenas prácticas estructurales sobre contratos HTTP mutantes, autorización basada en roles y acoplamiento de esquemas.",
+  "reglas": [
+    {
+      "id": "BP-API-01",
+      "titulo": "Idempotencia y límites transaccionales en mutaciones HTTP",
+      "condicion_estructural": {
+        "tipo": "endpoints_mutantes",
+        "minimo": 1
+      },
+      "recomendacion": "Asegurar ejecución atómica por petición mutante, códigos de error uniformes (400/409/422) y protección frente a reintentos duplicados."
+    },
+    {
+      "id": "BP-API-02",
+      "titulo": "Matriz de control de acceso explícita para endpoints mutantes",
+      "condicion_estructural": {
+        "tipo": "superficie_sin_roles",
+        "minimo": 1
+      },
+      "recomendacion": "Definir roles y reglas de autorización servidor-lado antes de exponer rutas de escritura/mutación sin permisos declarados."
+    },
+    {
+      "id": "BP-API-03",
+      "titulo": "Validación de permisos derivada de sesión en servidor",
+      "condicion_estructural": {
+        "tipo": "endpoints_y_roles",
+        "minimo": 1
+      },
+      "recomendacion": "Derivar la identidad, rol y alcance de pertenencia desde el token/sesión verificada en servidor, nunca desde parámetros manipulables de entrada."
+    },
+    {
+      "id": "BP-API-04",
+      "titulo": "Alineación de esquemas de contrato con tipos de almacenamiento",
+      "condicion_estructural": {
+        "tipo": "esquemas_api_presentes",
+        "minimo": 1
+      },
+      "recomendacion": "Validar entradas contra el esquema tipado del contrato y mantener equivalencia exacta entre llaves primarias/foráneas SQL y tipos OpenAPI."
+    },
+    {
+      "id": "BP-API-05",
+      "titulo": "Orden de dependencias e integración en grafos con múltiples FKs",
+      "condicion_estructural": {
+        "tipo": "complejidad_fk_alta",
+        "minimo": 3
+      },
+      "recomendacion": "Cubrir con pruebas de integración el orden topológico de creación/actualización y manejo de errores por padre faltante entre tablas acopladas."
+    }
+  ]
+}

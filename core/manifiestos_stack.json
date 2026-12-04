@@ -1,0 +1,85 @@
+{
+  "dirs_excluidos": [
+    "node_modules", ".git", ".next", "dist", "build", "target", "bin", "obj",
+    ".venv", "venv", "__pycache__", ".angular", ".gradle", ".idea", "vendor"
+  ],
+  "carpetas_no_entidad": [
+    "admin", "admin_panel", "panel_admin", "storage", "components", "componentes",
+    "ui", "navbar", "footer", "header", "layout", "pages", "app", "src", "lib",
+    "utils", "helpers", "hooks", "context", "providers", "middleware", "api",
+    "routes", "controllers", "services", "repositories", "config", "settings",
+    "public", "assets", "styles", "css", "types", "interfaces", "pwa", "router"
+  ],
+  "tokens_no_entidad": [
+    "panel", "navbar", "sidebar", "middleware", "component", "router"
+  ],
+  "otros_manifiestos": [
+    {"archivo": "go.mod", "etiqueta": "Go (Golang)"},
+    {"archivo": "composer.json", "etiqueta": "PHP"},
+    {"archivo": "pubspec.yaml", "etiqueta": "Flutter / Dart"},
+    {"archivo": "build.gradle", "etiqueta": "Java / Gradle"},
+    {"archivo": "build.gradle.kts", "etiqueta": "Kotlin / Gradle"},
+    {"archivo": "Cargo.toml", "etiqueta": "Rust"}
+  ],
+  "node_frameworks": [
+    {"dep": "next", "nombre": "Next.js", "con_version": true, "app_router_check": true},
+    {"dep": "react", "nombre": "React", "con_version": true},
+    {"dep": "@angular/core", "nombre": "Angular", "con_version": true},
+    {"deps_any": ["@ionic/angular", "@capacitor/core"], "nombre": "Ionic / Capacitor"},
+    {"dep": "@nestjs/core", "nombre": "NestJS", "con_version": true},
+    {"dep": "express", "nombre": "Express.js"},
+    {"dep": "fastify", "nombre": "Fastify"}
+  ],
+  "node_datos": [
+    {"deps_any": ["@supabase/supabase-js", "@supabase/ssr"], "nombre": "Supabase (PostgreSQL + Auth + RLS)", "cliente_label": "Supabase Client (@supabase/ssr + RLS)"},
+    {"deps_any": ["prisma", "@prisma/client"], "nombre": "Prisma ORM", "cliente_label": "Prisma ORM - SQL Parametrizado"},
+    {"deps_any": ["typeorm"], "nombre": "TypeORM", "cliente_label": "TypeORM Repository"},
+    {"deps_any": ["drizzle-orm"], "nombre": "Drizzle ORM", "cliente_label": "Drizzle ORM"},
+    {"deps_any": ["pg"], "nombre": "PostgreSQL (pg)", "cliente_label": "Pool pg (SQL Parametrizado)"},
+    {"deps_any": ["mysql2", "mysql"], "nombre": "MySQL", "cliente_label": "Driver MySQL Parametrizado"}
+  ],
+  "node_extras": [
+    {"deps_any": ["tailwindcss", "@tailwindcss/postcss"], "nombre": "Tailwind CSS"},
+    {"deps_any": ["@ducanh2912/next-pwa", "next-pwa"], "nombre": "PWA"},
+    {"deps_any": ["@aws-sdk/client-s3"], "nombre": "S3 Compatible Storage"}
+  ],
+  "java_reglas": [
+    {"clave": "spring-boot", "etiqueta": "Spring Boot", "dep_id": "spring-boot"},
+    {"clave": "spring-boot-starter-data-jpa", "etiqueta": "Spring Data JPA", "dep_id": "jpa", "cliente_label": "Spring Data JPA / Hibernate"},
+    {"clave": "thymeleaf", "etiqueta": "Thymeleaf", "dep_id": "thymeleaf"},
+    {"clave": "mysql", "etiqueta": "MySQL", "dep_id": "mysql"},
+    {"clave": "postgresql", "etiqueta": "PostgreSQL", "dep_id": "postgresql"}
+  ],
+  "dotnet_reglas": [
+    {"claves_any": ["blazor", "microsoft.aspnetcore.components"], "etiqueta": "Blazor", "dep_id": "blazor"},
+    {"claves_any": ["entityframeworkcore"], "etiqueta": "EF Core", "dep_id": "efcore", "cliente_label": "EF Core DbContext"}
+  ],
+  "python_reglas": [
+    {"clave": "fastapi", "etiqueta": "FastAPI"},
+    {"clave": "flask", "etiqueta": "Flask"},
+    {"clave": "django", "etiqueta": "Django"},
+    {"clave": "sqlalchemy", "etiqueta": "SQLAlchemy"}
+  ],
+  "candidatos_ausentes": [
+    ["prisma", "@prisma/client", "Prisma ORM"],
+    ["@nestjs/core", "nestjs", "NestJS"],
+    ["@angular/core", "angular", "Angular"],
+    ["typeorm", "typeorm", "TypeORM"],
+    ["redis", "ioredis", "Redis"],
+    ["bullmq", "bull", "BullMQ"],
+    ["kafkajs", "kafka", "Kafka"],
+    ["amqplib", "rabbitmq", "RabbitMQ"],
+    [".net", "c#", "ILogger"],
+    [".net", "c#", "ADO.NET"],
+    [".net", "c#", "EF Core"]
+  ],
+  "ecosistemas_auditoria": {
+    "go": {"nombre_stack": "Go (Golang)", "comando_test": "go test ./...", "artefactos_gitignore": "bin/, *.exe, *.test, *.out, coverage.txt"},
+    "rust": {"nombre_stack": "Rust / Cargo", "comando_test": "cargo test", "artefactos_gitignore": "target/, *.pdb"},
+    "dart": {"nombre_stack": "Flutter / Dart", "comando_test": "flutter test", "artefactos_gitignore": "build/, .dart_tool/, .packages"},
+    "angular": {"nombre_stack": "Angular / TypeScript", "comando_test": "ng test", "artefactos_gitignore": "dist/, .angular/, node_modules/"},
+    "ruby": {"nombre_stack": "Ruby / Bundler", "comando_test": "bundle exec rspec", "artefactos_gitignore": "log/, tmp/"},
+    "kotlin": {"nombre_stack": "Kotlin / Gradle", "comando_test": "./gradlew test", "artefactos_gitignore": "build/, .gradle/, *.class"},
+    "python": {"nombre_stack": "Python", "comando_test": "pytest", "artefactos_gitignore": "__pycache__/, .venv/, *.pyc, .pytest_cache/, dist/, build/"}
+  }
+}

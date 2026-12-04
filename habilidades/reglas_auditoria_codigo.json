@@ -1,0 +1,125 @@
+{
+  "version": "1.0",
+  "categoria": "auditoria_codigo",
+  "descripcion": "Reglas declarativas para auditar codigo existente en repositorios (RLS, errores ignorados y ausencia de tests).",
+  "reglas_codigo": [
+    {
+      "id": "AUD-RLS-01",
+      "categoria": "rls",
+      "severidad": "ALTA",
+      "titulo": "Tabla multi-entidad o con propietario sin políticas RLS",
+      "tipo": "sql_sin_rls",
+      "columnas_aislamiento": [
+        "tenant_id",
+        "org_id",
+        "organizacion_id",
+        "empresa_id",
+        "cuenta_id",
+        "usuario_id",
+        "propietario_id",
+        "owner_id",
+        "user_id",
+        "miembro_id"
+      ],
+      "patrones_proteccion": [
+        "ENABLE\\s+ROW\\s+LEVEL\\s+SECURITY",
+        "CREATE\\s+POLICY"
+      ],
+      "recomendacion": "Habilitar `ALTER TABLE <tabla> ENABLE ROW LEVEL SECURITY` y definir políticas explícitas `CREATE POLICY` vinculadas al contexto autenticado."
+    },
+    {
+      "id": "AUD-ERR-01",
+      "categoria": "error_ignorado",
+      "severidad": "ALTA",
+      "titulo": "Excepción capturada e ignorada silenciosamente en Python",
+      "tipo": "regex_multilinea",
+      "extensiones": [
+        ".py"
+      ],
+      "patron": "^[ \\t]*except\\b[^:\\n]*:[ \\t]*(?:pass|\\.\\.\\.)[ \\t]*(?:#[^\\n]*)?$|^[ \\t]*except\\b[^:\\n]*:[ \\t]*(?:#[^\\n]*)?\\n[ \\t]+(?:pass|\\.\\.\\.|return(?:[ \\t]+(?:None|False|\\[\\]|\\{\\}))?)[ \\t]*(?:#[^\\n]*)?$",
+      "recomendacion": "Registrar la excepción con contexto explícito o propagar el error; no silenciar fallos con `pass`, `...` o retornos vacíos sin trazabilidad."
+    },
+    {
+      "id": "AUD-ERR-02",
+      "categoria": "error_ignorado",
+      "severidad": "ALTA",
+      "titulo": "Bloque catch o callback de error vacío o silencioso",
+      "tipo": "regex_multilinea",
+      "extensiones": [
+        ".js",
+        ".jsx",
+        ".ts",
+        ".tsx",
+        ".java",
+        ".kt",
+        ".kts",
+        ".cs",
+        ".php",
+        ".dart"
+      ],
+      "patron": "\\bcatch\\s*(?:\\([^)]*\\))?\\s*\\{\\s*(?://[^\\n]*\\s*|/\\*[\\s\\S]*?\\*/\\s*)*(?:return\\s+(?:null|undefined|false|\\[\\]|\\{\\})\\s*;?\\s*)?\\}|\\.catch\\s*\\(\\s*(?:\\([^)]*\\)|[A-Za-z_]\\w*)\\s*=>\\s*(?:\\{\\s*\\}|null|undefined|false)\\s*\\)|catchError\\s*\\(\\s*\\([^)]*\\)\\s*=>\\s*(?:of\\s*\\(\\s*(?:null|undefined)\\s*\\)|EMPTY)\\s*\\)",
+      "recomendacion": "Manejar o registrar explícitamente la excepción en cada `catch` / `.catch()`, evitando bloques vacíos o devoluciones silenciosas de `null`/valores por defecto."
+    },
+    {
+      "id": "AUD-ERR-03",
+      "categoria": "error_ignorado",
+      "severidad": "ALTA",
+      "titulo": "Valor de error descartado explícitamente en Go",
+      "tipo": "regex_multilinea",
+      "extensiones": [
+        ".go"
+      ],
+      "patron": "^[ \\t]*(?:_|[A-Za-z_]\\w*(?:\\s*,\\s*[A-Za-z_]\\w*)*\\s*,\\s*_)\\s*:?=\\s*[A-Za-z_]\\w*(?:\\.[A-Za-z_]\\w*)*\\s*\\(",
+      "recomendacion": "Capturar y verificar `if err != nil { return ... }` en lugar de descartar el retorno de error mediante `_`."
+    },
+    {
+      "id": "AUD-TST-01",
+      "categoria": "ausencia_tests",
+      "severidad": "MEDIA",
+      "titulo": "Ausencia de suite o archivos de pruebas automatizadas",
+      "tipo": "ausencia_tests",
+      "min_archivos_produccion": 1,
+      "extensiones_produccion": [
+        ".py",
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".cs",
+        ".java",
+        ".kt",
+        ".go",
+        ".dart",
+        ".php",
+        ".rs"
+      ],
+      "extensiones_test": [
+        ".py",
+        ".ts",
+        ".tsx",
+        ".js",
+        ".jsx",
+        ".cs",
+        ".java",
+        ".kt",
+        ".go",
+        ".dart",
+        ".php",
+        ".rs"
+      ],
+      "indicadores_ruta_test": [
+        "/tests/",
+        "/test/",
+        "/__tests__/",
+        ".tests/"
+      ],
+      "patrones_archivo_test": [
+        "^test_.*\\.py$",
+        ".*_test\\.(?:py|go|dart|rs)$",
+        ".*\\.(?:test|spec)\\.(?:ts|tsx|js|jsx|cs)$",
+        ".*(?:Test|Tests|Spec)\\.(?:java|kt|cs|php)$"
+      ],
+      "recomendacion": "Crear una red mínima de pruebas unitarias/integración antes de refactorizar lógica crítica."
+    }
+  ]
+}

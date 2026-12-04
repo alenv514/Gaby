@@ -1,0 +1,74 @@
+# ─── Entorno virtual ──────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# ─── Secretos y credenciales ─────────────────────────────────────────────────
+# ⚠️ NUNCA subas estos archivos a Git
+.env
+config.json
+
+# ─── Datos privados y recuerdos sagrados de Alen ─────────────────────────────
+*.db
+*.db.bak
+*.bak
+*.bak*
+*.key
+.bitacora_key
+*.corrupto-*
+historial.json
+memoria_alen.json
+memoria_contexto_tecnico.json
+memoria_episodica.db
+relacion.json
+decisiones_arquitectura.json
+lecciones_arquitectura.json
+perfiles_entorno.json
+dispositivos_domotica.json
+backups_seguridad/
+.gaby_checkpoints/
+.gaby_cache/
+habilidades/.uso_habilidades.json*
+*.wav
+*.mp3
+*.lnk
+blocks.txt
+voces/
+scratch/
+
+# ─── Cache de Spotify ─────────────────────────────────────────────────────────
+.spotify_cache
+
+# ─── IDE y OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# ─── Logs (generados por el sistema de logging estructurado) ─────────────────
+gaby.log
+gaby.log.*
+*.log
+logs/
+
+# ─── Backups automáticos (generados por mantenimiento/semanal.py) ─────────────
+# Los backups se guardan fuera del repo o son regenerables.
+# NO subir datos de bitácora ni config a Git aunque estén en backups/.
+backups/
+
+# ─── Cobertura de tests (pytest-cov) ─────────────────────────────────────────
+.coverage
+coverage.json
+coverage.xml
+htmlcov/
+.pytest_cache/
+
+# ─── Cache de audio TTS (generado por el sistema de caché de frases) ──────────
+cache/
+*.cache
+
+# ─── Archivos temporales de Windows ──────────────────────────────────────────
+*.tmp
+*.bak
+~$*

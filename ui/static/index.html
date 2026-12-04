@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gaby Arquitecta</title>
+    <link rel="stylesheet" href="/css/gaby.css?v=2" />
+    <script src="/js/socket.io.min.js?v=4.7.4"></script>
+</head>
+<body class="estado-durmiendo">
+
+    <canvas id="particle-canvas"></canvas>
+
+    <div id="status-bar">
+        <span id="status-dot"></span>
+        <span id="status-text">MIC APAGADO · MANTÉN [M]</span>
+    </div>
+
+    <button id="chat-fab" type="button" title="Abrir chat con Gaby" aria-label="Abrir chat con Gaby" aria-expanded="false">
+        <span id="chat-fab-dot" aria-hidden="true"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Chat</span>
+    </button>
+
+    <aside id="chat-drawer" aria-label="Panel de chat con Gaby" aria-hidden="true">
+        <header id="chat-header">
+            <div class="chat-title-wrap">
+                <span id="chat-status-dot" aria-hidden="true"></span>
+                <div class="chat-title-meta">
+                    <span class="chat-title">GABY ARQUITECTA</span>
+                    <span id="chat-subtitle" class="chat-subtitle">Tecla M libre para escribir</span>
+                </div>
+            </div>
+            <div class="chat-header-actions">
+                <button
+                    id="btn-voz-toggle"
+                    type="button"
+                    role="switch"
+                    aria-checked="true"
+                    title="Activar o apagar respuesta por voz"
+                >
+                    <svg id="icon-voz-on" viewBox="0 0 24 24" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="icon-voz-off" viewBox="0 0 24 24" aria-hidden="true" style="display: none;">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                    <span id="voz-toggle-label">Voz ON</span>
+                    <span class="voz-switch-track" aria-hidden="true">
+                        <span class="voz-switch-thumb"></span>
+                    </span>
+                </button>
+                <button id="btn-chat-close" type="button" title="Cerrar chat (Esc)" aria-label="Cerrar chat">&times;</button>
+            </div>
+        </header>
+
+        <div id="messages-container" role="log" aria-live="polite">
+            <div id="chat-empty">
+                Escribe un mensaje para <strong>Gaby</strong>.<br />
+                Aquí la tecla <strong>[M]</strong> escribe normal; al cerrar vuelve a activar tu micrófono.
+            </div>
+        </div>
+
+        <div id="chat-activity" role="status" aria-live="polite">
+            <div class="activity-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+            </div>
+            <span id="chat-activity-text">Pensando...</span>
+        </div>
+
+        <form id="input-area" autocomplete="off">
+            <textarea
+                id="text-input"
+                rows="1"
+                placeholder="Escribe a Gaby..."
+                aria-label="Mensaje para Gaby"
+            ></textarea>
+            <button id="send-btn" type="submit" title="Enviar mensaje" aria-label="Enviar mensaje">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+            </button>
+        </form>
+    </aside>
+
+    <div id="security-overlay" role="dialog" aria-modal="true" aria-labelledby="sec-titulo">
+        <div id="security-modal">
+            <div class="sec-header">
+                <span class="sec-badge">ACCIÓN CRÍTICA</span>
+                <span class="sec-title" id="sec-titulo">Confirmación requerida</span>
+            </div>
+            <div id="sec-comando">...</div>
+            <div id="sec-motivo"></div>
+            <div class="sec-actions">
+                <button class="sec-btn" id="sec-btn-cancel" type="button">Cancelar</button>
+                <button class="sec-btn" id="sec-btn-approve" type="button">Aprobar y ejecutar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/particles.js?v=2"></script>
+    <script src="/js/app.js?v=2"></script>
+</body>
+</html>
